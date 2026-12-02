@@ -162,20 +162,23 @@ class HealthTracker:
         return Health(score, health_level(score), self._rssi, rtt_ms, loss_pct, False, ever)
 
 
-def ssh_server_command(action, user, host, server_dir):
+def ssh_server_command(action, user, host, server_dir, script="rig_server"):
     """argv that starts or stops rig_server.py on the Pi over SSH (key login, no password prompt).
 
     The stop pattern is written '[r]ig_server' so the remote shell's own command line does not
     match it (otherwise pkill would kill the very shell running it).
     """
-    for label, value in (("user", user), ("host", host), ("server_dir", server_dir)):
+    for label, value in (("user", user), ("host", host), ("server_dir", server_dir), ("script", script)):
         if not _SAFE_NAME.match(str(value)):
             raise ValueError(f"unsafe {label}: {value!r}")
     if action == "start":
         remote = (f"cd ~/{server_dir} && "
-                  "(setsid nohup python3 rig_server.py > rig.log 2>&1 < /dev/null &); sleep 1")
+                  f"(setsid nohup python3 {script}.py > {script}.log 2>&1 < /dev/null &); sleep 1")
     elif action == "stop":
-        remote = "pkill -f '[r]ig_server'; sleep 0.5; true"
+        pat = f"[{script[0]}]{script[1:]}"
+        # wait (up to ~15 s) for the old process to exit so a following start can bind its port
+        remote = (f"pkill -f '{pat}'; for i in $(seq 1 30); do pgrep -f '{pat}' > /dev/null || break; "
+                  "sleep 0.5; done; true")
     else:
         raise ValueError(f"unknown action: {action!r}")
     return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", f"{user}@{host}", remote]

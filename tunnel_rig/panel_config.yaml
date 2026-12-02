@@ -2,7 +2,8 @@
 host: 192.168.1.11      # the Pi 5 (tile-pi) on the router LAN; the old ESP32 was 192.168.1.60 (see tunnel_rig/pi/README.md)
 udp_port: 4210          # must match UDP_PORT in tunnel_rig.ino
 camera_url: https://192.168.1.250/#/index/Preview/   # opened by the "Open camera" button
-repeat_ms: 150          # a packet is sent this often (firmware failsafe is 500 ms)
+usb_camera_port: 8081   # cam_server.py on the Pi (pi/cam_config.yaml http_port); shown inside the panel
+repeat_ms: 150         # a packet is sent this often (firmware failsafe is 500 ms)
 lost_after_ms: 500      # no reply for this long -> LINK LOST, drive disabled
 default_speed: 6        # speed level 0-9
 reverse_fwd_back: false   # startup state of the "Reverse fwd/back" checkbox
