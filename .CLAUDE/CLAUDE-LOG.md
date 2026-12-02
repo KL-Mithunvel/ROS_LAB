@@ -691,4 +691,4 @@ everything, and document tests in the TODO to run later. Then: "commit is now".
 - `5feea5d` ("tunnel rig full final run", committed by kl mithunvel) made `control_panel.py` import `video_logic`, but `video_logic.py` was not committed, so a fresh clone's panel failed to start. This commit adds it.
 - Added: `video_logic.py` (MJPEG byte stream -> JPEG frames) + `tests/test_video_logic.py`; Pi side `pi/cam_server.py` (USB webcam -> MJPEG over HTTP on 8081, separate process from `rig_server.py`), `pi/cam_logic.py` (config validation), `pi/cam_config.yaml`, `pi/tunnel-cam.service`. `pi/requirements.txt` gains OpenCV; docs in `pi/README.md` and `README.md`. 83 tests pass on the PC.
 - Not confirmed here whether the camera server has run on the Pi; open item in `TODO.md`.
-- `vnc-jetson.sh` (repo root) left uncommitted: it holds the Jetson SSH + VNC passwords.
+- `vnc-jetson.sh` (repo root) holds the Jetson SSH + VNC passwords: added to `.gitignore`, stays local only.

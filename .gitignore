@@ -37,3 +37,6 @@ beetle_patrol/runs/
 
 # tunnel_rig Wi-Fi credentials
 tunnel_rig/secrets.h
+
+# JetBot VNC helper: embeds the Jetson SSH/VNC passwords, stays local
+vnc-jetson.sh
