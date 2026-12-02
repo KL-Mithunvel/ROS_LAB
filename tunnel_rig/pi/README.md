@@ -36,6 +36,24 @@ sudo cp ~/tunnel_rig_pi/tunnel-rig.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now tunnel-rig
 ```
 
+## USB camera (optional, `cam_server.py`)
+
+A USB webcam on the Pi, streamed as MJPEG to the panel's **USB camera** box (**Camera on**). It runs as its own
+process, so a camera fault can never stop the motor failsafe in `rig_server.py`.
+
+```
+scp pi/cam_logic.py pi/cam_server.py pi/cam_config.yaml pi/tunnel-cam.service klm@192.168.1.11:tunnel_rig_pi/
+ssh klm@192.168.1.11
+  sudo apt install -y python3-opencv v4l-utils
+  v4l2-ctl --list-devices                         # set `device` in cam_config.yaml to the /dev/videoN number
+  cd ~/tunnel_rig_pi && python3 cam_server.py     # check http://192.168.1.11:8081/stream in a browser
+  sudo cp tunnel-cam.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now tunnel-cam
+```
+
+Settings in `cam_config.yaml`: `width`, `height`, `fps` (15), `jpeg_quality` (70; lower = less bandwidth),
+`http_port` (8081, must match `usb_camera_port` in the panel). Stop it with Ctrl+C / `systemctl stop`, not a hard
+kill: cheap UVC cameras can wedge until replugged.
+
 ## Notes
 
 - `gpiozero` + `lgpio` is required on the Pi 5 (`RPi.GPIO` does not work). PWM is software (1 kHz).

@@ -1,0 +1,7 @@
+# USB camera MJPEG server settings (cam_server.py). Keep the stream light: the rig shares the LAN.
+device: 0               # /dev/video<N> of the USB camera (check: v4l2-ctl --list-devices)
+width: 640
+height: 480
+fps: 15
+jpeg_quality: 70        # 10-95; lower = less bandwidth
+http_port: 8081         # panel reads http://<pi>:8081/stream

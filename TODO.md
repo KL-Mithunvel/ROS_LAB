@@ -70,6 +70,8 @@ Code: `tunnel_rig/` (sketch, PC panel, `WIFI-PLAN.md`). Bluetooth dropped out in
 - [ ] Power the ESP32 from battery (buck converter to VIN) once bench tests pass
 - [x] 2026-11-12: ESP32 flashed OK (needed `upload.speed=115200`) but never joined Wi-Fi: the D-Link's 2.4 GHz radio still shows a blank SSID on channel 7, no `TileLine` (router config not applied)
 - [x] 2026-11-12: Pi 5 (`klmpi`) alternative written in `tunnel_rig/pi/` (same UDP protocol, wired Ethernet); logic tested on the PC (69 tests pass in `tunnel_rig/`)
+- [x] 2026-12-02: USB camera view: `pi/cam_server.py` (MJPEG on 8081, own systemd unit) + panel **Camera on** box (`video_logic.py`); 83 tests pass on the PC
+- [ ] Camera on the Pi: install `python3-opencv`, set `device`, enable `tunnel-cam.service`, confirm the stream in the panel
 - [x] Pi reachable at 192.168.1.11 (hostname tile-pi, key SSH works), code deployed to ~/tunnel_rig_pi, UDP ping/stop/speed smoke-tested 2026-11-12; `panel_config.yaml` host now the Pi
 - [ ] Pi: **fix the burned GND wire / battery - to MDD3A POWER - and add a 5-7 A fuse before driving again**; re-test the swapped pin map (left=GPIO19/16, right=GPIO12/13, `invert_right: false`) wheels-off; then install the systemd service
 - [x] Panel: Start/Stop Pi server buttons (SSH, key login)

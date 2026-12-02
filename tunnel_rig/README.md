@@ -85,9 +85,11 @@ pytest                     # logic tests (panel_logic.py)
    `RSSI / RTT / loss` underneath. GOOD ≥ 70, FAIR ≥ 40, POOR below, **LINK LOST** when nothing comes
    back for `lost_after_ms` — the drive pad is then disabled and the rig stops by itself.
 5. **Open camera** opens `camera_url` (the PoE camera's web page) in the browser.
+6. **USB camera → Camera on** shows the Pi's USB webcam inside the panel (MJPEG from `pi/cam_server.py` on
+   `usb_camera_port` 8081; setup in `pi/README.md`).
 
 Files: `control_panel.py` (GUI + UDP), `panel_logic.py` (key → command, packets, health scoring),
-`panel_config.yaml`, `requirements.txt`, `tests/test_panel_logic.py`.
+`video_logic.py` (MJPEG stream → frames), `panel_config.yaml`, `requirements.txt`, `tests/`.
 
 ## Safety / notes
 
