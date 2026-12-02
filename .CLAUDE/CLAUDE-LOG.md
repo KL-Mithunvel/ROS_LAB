@@ -692,3 +692,4 @@ everything, and document tests in the TODO to run later. Then: "commit is now".
 - Added: `video_logic.py` (MJPEG byte stream -> JPEG frames) + `tests/test_video_logic.py`; Pi side `pi/cam_server.py` (USB webcam -> MJPEG over HTTP on 8081, separate process from `rig_server.py`), `pi/cam_logic.py` (config validation), `pi/cam_config.yaml`, `pi/tunnel-cam.service`. `pi/requirements.txt` gains OpenCV; docs in `pi/README.md` and `README.md`. 83 tests pass on the PC.
 - Not confirmed here whether the camera server has run on the Pi; open item in `TODO.md`.
 - `vnc-jetson.sh` (repo root) holds the Jetson SSH + VNC passwords: added to `.gitignore`, stays local only.
+- `AGENTS.md` (repo root) committed as found: an older copy of `.claude/CLAUDE.md` for Codex agents (still names `practice/` paths and `Codex-COMMON.md`). Not yet synced with CLAUDE.md.
